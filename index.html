@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>채용시스템 내 지원자 이력서 이관 및 인재풀 활용 법률 검토</title>
+  <style>
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;background:#e7e2d9;color:#2f3b34}
+    body{display:grid;place-items:start center;padding:18px}
+    .slide{position:relative;width:min(calc(100vw - 36px),calc((100vh - 36px)*16/9));aspect-ratio:16/9;overflow:hidden;background:#fffdf9;box-shadow:0 14px 38px rgba(35,48,40,.17)}
+    .hero{position:relative;height:17%;padding:3.45% 4.7% 0;overflow:hidden;background:linear-gradient(125deg,#284c3e 0%,#557b65 62%,#789b84 100%);color:#fffdf7}
+    .hero:before{content:"";position:absolute;z-index:1;left:-5%;bottom:-26%;width:112%;height:44%;border-radius:50% 50% 0 0/100% 100% 0 0;background:#fffdf9}
+    .hero:after{content:"";position:absolute;z-index:0;right:-8%;bottom:11%;width:72%;height:18%;border-bottom:4px solid #21483a;border-radius:0 0 65% 45%;transform:rotate(-1.5deg)}
+    h1{position:relative;z-index:2;margin:0;max-width:94%;font-size:clamp(18px,1.75vw,31px);line-height:1.2;letter-spacing:-.045em;word-break:keep-all}.header-summary{display:block;margin-top:7px;color:rgba(255,253,247,.88);font-size:clamp(9px,.7vw,12px);font-weight:600;letter-spacing:-.02em}
+    .content{padding:.9% 4.7% 1.6%}
+    .section-label{margin:-.4% 0 .9%;color:#315c4a;font-size:clamp(12px,1.05vw,19px);font-weight:900;letter-spacing:-.03em}
+    .section-label:before{content:"[ "}.section-label:after{content:" ]"}
+    .overview{position:relative;margin:0;padding:0 0 0 2.5%;border:0;background:transparent;color:#3f4a43;font-size:clamp(15.3px,1.29vw,22.5px);line-height:1.48;letter-spacing:-.03em;word-break:keep-all}
+    .overview:before{content:"✓";position:absolute;left:0;top:.42em;width:16px;height:16px;display:grid;place-items:center;border-radius:50%;background:#c97759;color:#fff;font-size:8px;font-weight:900}
+    .overview strong{color:#284c3e;font-weight:900}
+    .flow-section{position:relative;margin-top:1.35%;padding-left:6.5%}.flow-title{margin:0 0 .7%;margin-left:-6.5%;color:#315c4a;font-size:clamp(12px,1.05vw,19px);font-weight:900}.flow-title:before{content:"[ "}.flow-title:after{content:" ]"}
+    .applicant-entry{position:absolute;left:-5px;top:76px;z-index:5;display:flex;align-items:center;color:#315f8d;font-size:clamp(10px,.78vw,14px);font-weight:900}.person-icon{display:grid;place-items:center;width:54px;height:96px;color:#315f8d}.person-icon svg{width:44px;height:56px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.entry-link{position:relative;display:block;width:62px;height:50px}.entry-link>.entry-label{position:absolute;left:50%;top:-5px;transform:translateX(-50%);white-space:nowrap}.entry-link:before{content:"";position:absolute;left:6px;right:8px;top:19px;height:2px;background:#6f927d}.entry-link:after{content:"";position:absolute;right:5px;top:15px;width:8px;height:8px;border-top:2px solid #6f927d;border-right:2px solid #6f927d;transform:rotate(45deg)}.consent-btn{position:absolute;left:50%;top:27px;display:flex;align-items:center;gap:4px;transform:translateX(-50%);padding:0;border:0;background:transparent;color:#a95649;font:inherit;font-size:.9em;cursor:pointer;white-space:nowrap}.consent-btn:before{content:"✓";display:grid;width:14px;height:14px;place-items:center;border-radius:50%;background:#c97759;color:#fff;font-size:8px;font-weight:900}.consent-popover{position:absolute;z-index:10;left:54px;top:126px;width:430px;padding:14px 17px;border:1px solid #d9c6bb;border-radius:9px;background:#fffaf6;box-shadow:0 8px 22px rgba(54,47,42,.17);color:#5b5049;font-size:18px;font-weight:600;line-height:1.5}.consent-popover[hidden]{display:none}.consent-popover strong{display:block;margin-bottom:3px;color:#a95649}
+    .flow-owners{display:grid;grid-template-columns:1fr 4fr;gap:0;margin-bottom:8px}.flow-owners span{display:grid;place-items:center;width:96%;height:28px;justify-self:center;border-radius:7px;background:#e5ece6;color:#315c4a;font-size:clamp(9px,.72vw,13px);font-weight:900}.flow-owners span:first-child{width:84%;background:#dce8f5;color:#315f8d}
+    .process{display:grid;grid-template-columns:1fr 0 1fr 0 1fr 0 1fr 0 1fr;align-items:center}.step{position:relative;display:flex;flex-direction:column;width:84%;height:96px;justify-self:center;padding:8px 7px 7px;border:1px solid #d8d1c5;border-radius:10px;background:#fff;text-align:center;overflow:hidden}.step:first-child{border-color:#b9cde2;background:#f2f7fc}.step:last-child{border-color:#dcc7bb;background:#fff7f2}.step h3{margin:0 0 5px;padding-bottom:4px;border-bottom:1px solid #d8ded9;color:#315c4a;font-size:clamp(13px,1.04vw,18px);line-height:1.2}.step:first-child h3{color:#315f8d}.step p{margin:auto 0;color:#5e675f;font-size:clamp(10.4px,.81vw,14.3px);line-height:1.25;word-break:keep-all}.step b{display:inline;margin-right:3px;color:#c97759;font-size:.82em}.arrow{position:relative;z-index:3;display:grid;width:23px;height:23px;margin:0 -12px;place-items:center;border:1px solid #d7d0c5;border-radius:50%;background:#fffdf9;color:#8b5b47;font-size:0;font-weight:900}.arrow:after{content:">";font-size:13px}
+    .review-heading{margin:1.7% 0 0;color:#315c4a;font-size:clamp(12px,1.05vw,19px);font-weight:900}.lower-grid{display:grid;grid-template-columns:repeat(3,1fr);min-height:270px;margin-top:.5%}.lower-column{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto 1fr auto;min-width:0;padding:12px 22px}.lower-column+.lower-column{border-left:1px solid #ece9e2}.review-no{display:grid;width:27px;height:27px;margin:1px 8px 0 0;place-items:center;align-self:start;border-radius:7px;background:#dfe9e1;color:#315c4a;font-size:13px;font-weight:900}.lower-column:nth-child(2) .review-no{background:#eee9df;color:#6c5d50}.lower-column:nth-child(3) .review-no{background:#f3ded4;color:#a95649}.lower-column h3{align-self:start;min-height:50px;margin:0;color:#315c4a;font-size:clamp(14px,1.1vw,19.5px);line-height:1.35;letter-spacing:-.035em;word-break:keep-all}.review-summary{grid-column:1/-1;grid-row:2;margin:11px 0 10px;padding:9px 11px;border-radius:7px;background:#f3f1eb;color:#4f5c54;font-size:clamp(10.8px,.86vw,15.6px);font-weight:800;line-height:1.4}.review-list{grid-column:1/-1;grid-row:3;display:grid;align-content:start;gap:7px;margin:0;padding:0;list-style:none;color:#59635d;font-size:clamp(13.1px,.99vw,17.4px);line-height:1.4}.lower-column:first-child .review-list{gap:14px;margin-top:11px}.lower-column:nth-child(2) .review-list,.lower-column:nth-child(3) .review-list{margin-top:11px}.review-list li{position:relative;padding-left:13px}.review-list li:before{content:"•";position:absolute;left:0;color:#c97759;font-weight:900}.review-list strong{color:#33483d}.legal-ref{color:#7a817c;font-size:.9em}.lower-column:first-child .legal-ref{display:inline-block;margin-top:2px;font-size:.99em}.review-result{grid-column:1/-1;grid-row:4;display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center;height:68px;margin:10px 0 0;padding:9px 11px;border-radius:8px;background:#e8f0e9;color:#315c4a;font-size:clamp(11.88px,.924vw,16.5px);font-weight:900;line-height:1.35}.review-result:before{content:"✓";display:grid;width:18px;height:18px;place-items:center;border-radius:50%;background:#557b65;color:#fff;font-size:9px}.lower-column:nth-child(2) .review-result{background:#f0ece4;color:#655a4e}.lower-column:nth-child(2) .review-result:before{background:#8b7562}.lower-column:nth-child(3) .review-result{background:#f7e8e1;color:#9b503c}.lower-column:nth-child(3) .review-result:before{background:#c97759}
+    .law-info-btn{display:inline-grid;width:18px;height:18px;margin-left:5px;place-items:center;vertical-align:middle;transform:translateY(-1px);border:1px solid #c97759;border-radius:50%;background:#fff;color:#b25f46;font-size:11px;font-weight:900;cursor:pointer}.law-info-btn:hover{background:#c97759;color:#fff}.legal-modal{position:fixed;z-index:100;inset:0;display:grid;place-items:center;padding:18px;background:rgba(33,43,37,.58)}.legal-modal[hidden]{display:none}.legal-dialog{position:relative;width:min(1180px,96vw);max-height:94vh;overflow:auto;padding:28px 38px 36px;border-radius:14px;background:#f5f5f3;box-shadow:0 18px 50px rgba(0,0,0,.25);color:#343936}.legal-source{display:flex;align-items:center;gap:18px;margin:-4px 42px 22px 0;padding-bottom:16px;border-bottom:1px solid #d7ddd8}.legal-source img{width:190px;height:auto;object-fit:contain}.legal-source strong{color:#315c4a;font-size:22px;letter-spacing:-.025em}.legal-close{position:absolute;right:16px;top:14px;width:32px;height:32px;border:0;border-radius:50%;background:#e1e6e2;color:#315c4a;font-size:20px;cursor:pointer}.legal-question{display:grid;grid-template-columns:90px 1fr;gap:12px;align-items:stretch;margin-bottom:24px}.q-mark{display:grid;place-items:center;border-radius:7px;background:#06675c;color:#fff;font-size:30px;font-weight:900}.q-text{padding:20px 22px;border-radius:7px;background:#e6e6e6;font-size:24px;font-weight:800;line-height:1.4}.answer-row{display:grid;grid-template-columns:90px 1fr;gap:14px}.answer-label{align-self:start;padding:10px 8px;border-radius:7px;background:#fff;text-align:center;font-size:21px;font-weight:900;color:#626865}.answer-body{font-size:19px;line-height:1.65}.answer-body>p{margin:0 0 10px}.answer-body ul{display:grid;gap:12px;margin:0;padding-left:20px}.answer-body small{display:block;margin-top:4px;color:#626865}.legal-highlight{padding:1px 4px;background:linear-gradient(transparent 30%,#ffe69a 30%,#ffe69a 92%,transparent 92%);font-weight:900;color:#263b31}
+    .policy-dialog{position:relative;width:min(1280px,97vw);max-height:94vh;overflow:auto;padding:30px 38px 38px;border-radius:14px;background:#fff;box-shadow:0 18px 50px rgba(0,0,0,.25);color:#35425a}.policy-dialog>h2{margin:0 48px 24px;color:#315c4a;font-size:27px;text-align:center;letter-spacing:-.03em}.policy-content h3{margin:0 0 20px;font-size:24px;color:#334462}.policy-content p{margin:0 0 14px;font-size:17px;line-height:1.65}.policy-content h4{margin:30px 0 16px;padding-left:10px;border-left:5px solid #334462;font-size:22px}.policy-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:16px;text-align:center}.policy-table th,.policy-table td{padding:16px 12px;border:1px solid #d9dfe8;line-height:1.5}.policy-table th{background:#f0f3f8;color:#3d4655}.policy-table td:first-child{background:#f5f7fa;font-weight:900}.policy-links{color:#315fca;font-weight:700}
+    .talent-review{grid-column:1/-1;grid-row:3;margin-top:11px}.talent-review .review-list{display:grid;gap:12px;margin:0;padding:0;list-style:none}.talent-review .review-list li{position:relative;padding-left:13px}.talent-review .review-list li:before{content:"•";position:absolute;left:0;color:#c97759;font-weight:900}.talent-link{display:flex;align-items:center;margin:12px 0 9px;color:#9b503c;font-size:clamp(11px,.82vw,14px);font-weight:900}.talent-note{margin:0;padding:9px 10px;border:1px dashed #d8a998;border-radius:7px;background:#fffaf7;color:#77665d;font-size:clamp(9.5px,.72vw,12.5px);line-height:1.4;word-break:keep-all}.talent-dialog{position:relative;width:min(1180px,96vw);max-height:94vh;overflow:auto;padding:30px 38px 38px;border-radius:14px;background:#fff;box-shadow:0 18px 50px rgba(0,0,0,.25);color:#35423b}.talent-dialog h2{margin:0 45px 22px;color:#315c4a;font-size:27px;text-align:center}.talent-table{width:100%;border-collapse:collapse;table-layout:fixed;color:#59635d;font-size:16px;line-height:1.5}.talent-table col:nth-child(1){width:22%}.talent-table col:nth-child(2){width:43%}.talent-table col:nth-child(3){width:35%}.talent-table th,.talent-table td{padding:16px 14px;border:1px solid #dedbd4;vertical-align:top;word-break:keep-all}.talent-table th{background:#eef2ed;color:#315c4a;font-weight:900;text-align:center}.talent-table td:first-child{background:#faf7f2;color:#4b554f;font-weight:900}.talent-table td strong{color:#33483d}.talent-law{display:block;margin-top:6px;color:#7a817c;font-weight:500}
+    .review-heading{font-size:clamp(12px,1.05vw,19px)}
+    .lower-column h3{font-size:clamp(16.8px,1.32vw,23.4px)!important}
+    .review-result{transform:translateY(12px)}
+    .talent-note{font-size:clamp(12.54px,.9504vw,16.5px)}
+    .footer{position:absolute;right:3.7%;bottom:2.6%;color:#747c76;font-size:clamp(8px,.65vw,12px);font-weight:700}
+    @media print{html,body{background:#fff}body{padding:0}.slide{width:13.333in;height:7.5in;box-shadow:none}@page{size:13.333in 7.5in;margin:0}}
+  </style>
+</head>
+<body>
+  <main class="slide">
+    <header class="hero">
+      <h1>채용시스템 내 지원자 이력서 이관 및 인재풀 활용 법률 검토<small class="header-summary">개인정보 보호법 및 채용절차법 준수 여부 검토</small></h1>
+    </header>
+    <section class="content">
+      <p class="overview">외부 채용 플랫폼(사람인)을 통해 접수된 지원자 이력서를 내부 채용 시스템으로 이관하여 전형(서류·면접 평가)을 진행하고, 지원자의 이력서를 내부 인재풀(Talent Pool)로 전환·보관하는 과정에서의 <strong>개인정보 보호법 및 채용절차법 준수 여부를 검토</strong></p>
+      <section class="flow-section">
+        <h2 class="flow-title">채용 전형 진행 절차</h2>
+        <div class="applicant-entry"><span class="person-icon" aria-hidden="true"><svg viewBox="0 0 48 60"><circle cx="24" cy="15" r="10"></circle><path d="M7 52v-6c0-10 7.6-17 17-17s17 7 17 17v6z"></path></svg></span><span class="entry-link"><span class="entry-label">지원</span><button class="consent-btn" type="button" onclick="toggleConsent()">동의</button></span></div>
+        <div class="consent-popover" id="consentPopover" hidden><strong>사람인 지원 시 관련 안내 문구</strong>“제출서류는 공고 마감일로부터 90일까지 지원기업에게 제공됩니다.”</div>
+        <div class="flow-owners"><span>사람인</span><span>센터 채용 시스템</span></div>
+        <div class="process">
+          <article class="step"><h3>1. 지원서 접수</h3><p>지원자가 사람인 채용공고를 통해 이력서 및 포트폴리오 제출</p></article>
+          <span class="arrow" aria-hidden="true"></span>
+          <article class="step"><h3>2. 시스템 이관</h3><p>인사담당자가 지원자 이력서·정보를 센터 채용 시스템 DB로 이전</p></article>
+          <span class="arrow" aria-hidden="true"></span>
+          <article class="step"><h3>3. 서류 전형</h3><p>서류 평가 및 심사 결과<br>(합격·불합격) 입력</p></article>
+          <span class="arrow" aria-hidden="true"></span>
+          <article class="step"><h3>4. 면접 전형</h3><p>1·2차 면접 진행, 면접관 평가 점수 및 코멘트 입력</p></article>
+          <span class="arrow" aria-hidden="true"></span>
+          <article class="step"><h3>5. 최종 결과</h3><p>최종 합불 확정, 합격자 처우 협의 및 불합격자 결과 안내문 발송</p></article>
+        </div>
+      </section>
+      <h2 class="review-heading">[ 검토 사항 ]</h2>
+      <section class="lower-grid" aria-label="하단 세부 검토 영역">
+        <article class="lower-column">
+          <span class="review-no">01</span>
+          <h3>외부 채용 플랫폼 지원서의 내부 이관 시 동의 필요 여부</h3>
+          <ul class="review-list">
+            <li>근로계약 체결을 위한 필수 절차로 <strong>수집 동의 불필요</strong><br><span class="legal-ref">(개인정보 보호법 제15조제1항제4호)</span><button class="law-info-btn" type="button" aria-label="관련 법률 안내 보기" onclick="openLegalGuide()">i</button></li>
+            <li>사람인 회원가입 및 입사지원 시 <strong>‘지원기업 제공(마감 후 90일)’</strong> 동의 완료 건으로 제3자 제공 요건 충족<button class="law-info-btn" type="button" aria-label="사람인 개인정보 처리방침 보기" onclick="openPrivacyPolicy()">i</button></li>
+            <li>추가 동의 없이 <strong>내부 시스템 DB로 이관 및 전형 진행 가능</strong></li>
+          </ul>
+          <p class="review-result">별도 동의 및 관련 시스템 기능 추가 필요 없음</p>
+        </article>
+        <article class="lower-column">
+          <span class="review-no">02</span>
+          <h3>이관된 지원서의 보관 기한 및 파기 시점</h3>
+          <ul class="review-list">
+            <li>웹 제출 지원서는 채용절차법상 <strong>반환 의무 예외</strong>로, 목적 달성 시 파기가 원칙</li>
+            <li>사람인 제공 조건인 ‘공고 마감 후 90일’에 맞춰 내부 DB 보관·파기 기한 설정</li>
+            <li>기한 만료 시 <strong>지원자 정보 일괄 삭제</strong>, 단 평가 데이터는 <strong>익명화 후 보관 가능</strong></li>
+          </ul>
+          <p class="review-result">지원서 파기 기준 설정 및 평가 데이터 익명화 보관 체계 구축 필요</p>
+        </article>
+        <article class="lower-column">
+          <span class="review-no">03</span>
+          <h3>지원서의 내부 인재풀 활용을 위한 별도 동의 필요 여부</h3>
+          <div class="talent-review">
+            <ul class="review-list">
+              <li>개인정보보호법상 지원자의 <strong>별도 동의 후 보유 가능</strong></li>
+              <li>특별법인 채용절차법상 <strong>이력서 원본 파기가 원칙</strong></li>
+            </ul>
+            <div class="talent-link">인재풀 등록에 대한 개인정보보호법과 채용절차법 검토 <button class="law-info-btn" type="button" aria-label="인재풀 법률 검토표 보기" onclick="openTalentReview()">i</button></div>
+            <p class="talent-note">관련 고용노동부 가이드라인에서도 과거에는 동의를 받으면 보존 가능한 것으로 명시하였으나, 현재는 해당 문구를 삭제하고 무조건 파기만을 명시</p>
+          </div>
+          <p class="review-result">인재풀 등록 희망 인원에 대해서는 별도 등록 동의 필요 및 보관 기한 내부 기준 설정 필요</p>
+        </article>
+      </section>
+    </section>
+    <div class="footer">인재성장팀 2026.08</div>
+  </main>
+  <div class="legal-modal" id="legalGuide" role="dialog" aria-modal="true" aria-labelledby="legalGuideTitle" hidden onclick="if(event.target===this)closeLegalGuide()">
+    <section class="legal-dialog">
+      <button class="legal-close" type="button" aria-label="닫기" onclick="closeLegalGuide()">×</button>
+      <div class="legal-source"><img src="assets/moel-logo.png" alt="고용노동부"><strong>개인정보보호 가이드라인(인사·노무편) 발췌</strong></div>
+      <div class="legal-question"><div class="q-mark">Q1</div><div class="q-text" id="legalGuideTitle">신입사원 채용을 위해 입사지원서를 받으려고 합니다. 지원자의 개인정보 수집·이용 동의를 받아야 하나요?</div></div>
+      <div class="answer-row"><div class="answer-label">답변</div><div class="answer-body">
+        <p>채용 전형에 필요한 최소한의 개인정보는 동의 없이 수집할 수 있습니다. 다만, 민감정보·고유식별정보를 수집하려는 경우에는 동의 또는 법령상 근거가 필요합니다.</p>
+        <ul>
+          <li>개인정보 보호법은 정보주체와의 계약 체결을 위해 필요한 최소한의 개인정보는 수집할 수 있도록 하고 있습니다. 또한, <span class="legal-highlight">정보주체가 제출하는 입사지원서를 받아 지원자의 신원, 업무 수행능력 등을 확인하는 것은 근로계약 체결 여부 결정에 반드시 필요한 절차입니다.</span><small>* 최소한의 개인정보 예시: 관련 안내자료 참조</small></li>
+          <li>다만, 민감정보나 고유식별정보는 원칙적으로 수집이 금지되며, 정보주체로부터 별도의 동의를 받거나 법령에 근거가 있는 경우 등에 제한적으로 수집할 수 있습니다.</li>
+          <li>특히 주민등록번호는 일반적인 채용 전형을 위해서는 수집할 수 없으며, 법령에 구체적인 근거가 있는 경우에만 수집 가능합니다.<small>* 법령에 근거가 없다면 정보주체의 동의가 있더라도 수집할 수 없음</small></li>
+        </ul>
+      </div></div>
+    </section>
+  </div>
+  <div class="legal-modal" id="privacyPolicy" role="dialog" aria-modal="true" aria-labelledby="privacyPolicyTitle" hidden onclick="if(event.target===this)closePrivacyPolicy()">
+    <section class="policy-dialog">
+      <button class="legal-close" type="button" aria-label="닫기" onclick="closePrivacyPolicy()">×</button>
+      <h2 id="privacyPolicyTitle">사람인 개인정보 처리방침</h2>
+      <div class="policy-content">
+        <h3>4. 개인정보 제3자 제공</h3>
+        <p>회사는 「1. 개인정보 수집 및 이용 현황」에서 고지한 범위 내에서만 개인정보를 이용하며, 원칙적으로 정보주체의 개인정보를 제3자에게 제공하지 않습니다. 다만, 정보주체의 동의를 받지 않고 처리하는 개인정보 제3자 제공은 개인정보보호법 제17조(개인정보의 제공) 제1항 제2호에 따라 수집한 목적 내에서 제공하고 있습니다.</p>
+        <p>또한, 법령에 따른 의무 이행(수사기관 협조 등)을 위한 예외적인 제공과, 이용자가 사전에 제공에 동의한 경우에 한하여 아래와 같이 개인정보를 제공하고 있습니다.</p>
+        <p>회사는 원활한 서비스 제공을 위해 다음의 경우 정보주체의 개인정보를 제공하며, 언제든지 제3자 제공 동의를 철회할 수 있습니다. 다만, 동의 철회 시 제3자 제공에 기반한 서비스의 이용이 일부 제한될 수 있습니다.</p>
+        <h4>서비스 이용을 위해 정보주체의 동의를 받고 처리하는 개인정보 제3자 제공</h4>
+        <table class="policy-table" aria-label="사람인 개인정보 제3자 제공 현황">
+          <thead><tr><th>구분</th><th>제공받는 자</th><th>제공목적</th><th>제공하는 항목</th><th>보유 및 이용기간</th></tr></thead>
+          <tbody><tr><td>입사지원 기업</td><td>입사지원기업<br><span class="policy-links">[사람인] [점핏] [큐레이터] [원더풀시니어]</span></td><td>입사지원 및 채용절차 진행</td><td>작성한 이력서 내 첨부파일 및 모든 개인정보 항목</td><td>공고마감 후 90일</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <div class="legal-modal" id="talentReviewModal" role="dialog" aria-modal="true" aria-labelledby="talentReviewTitle" hidden onclick="if(event.target===this)closeTalentReview()">
+    <section class="talent-dialog">
+      <button class="legal-close" type="button" aria-label="닫기" onclick="closeTalentReview()">×</button>
+      <h2 id="talentReviewTitle">인재풀 등록 관련 법률 검토</h2>
+      <table class="talent-table" aria-label="인재풀 등록 관련 법률 검토">
+        <colgroup><col><col><col></colgroup>
+        <thead><tr><th>구분</th><th>법적 근거 및 해석</th><th>실무 적용 및 현황</th></tr></thead>
+        <tbody>
+          <tr><td>개인정보 보호법<span class="talent-law">제15조·제18조</span></td><td>인재풀 등록 동의 시 <strong>보유기간을 명시</strong>하여 수집·보관·활용 가능<br><br>기존 채용 목적 달성 후 계속 보존은 목적 외 이용으로 <strong>별도 동의 필수</strong></td><td>다수 기업이 <strong>1~2년 기한 동의</strong>를 수집한 후 인재풀 등록·운용</td></tr>
+          <tr><td>채용절차법<span class="talent-law">제11조</span></td><td>반환 청구기간 경과 후 <strong>채용서류 원본 파기 원칙</strong><br><br>동의 예외가 없어 이력서 원본 보관 시 <strong>법적 리스크 존재</strong></td><td>원본 파일(PDF 등)은 파기하고 <strong>최소 인적사항 및 내부 평가정보 위주로 DB화</strong></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+  <script>function toggleConsent(){const note=document.getElementById('consentPopover');note.hidden=!note.hidden}function openLegalGuide(){document.getElementById('legalGuide').hidden=false}function closeLegalGuide(){document.getElementById('legalGuide').hidden=true}function openPrivacyPolicy(){document.getElementById('privacyPolicy').hidden=false}function closePrivacyPolicy(){document.getElementById('privacyPolicy').hidden=true}function openTalentReview(){document.getElementById('talentReviewModal').hidden=false}function closeTalentReview(){document.getElementById('talentReviewModal').hidden=true}document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLegalGuide();closePrivacyPolicy();closeTalentReview()}})</script>
+</body>
+</html>
